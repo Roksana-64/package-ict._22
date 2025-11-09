@@ -1,0 +1,70 @@
+package ict._22;
+
+import java.util.Scanner;
+
+class SumClass {
+    static double sumSeries() {
+        double sum = 0.0;
+        double value = 1.0;
+        do {
+            sum += value;
+            value -= 0.1;
+        } while (value >= 0.1);
+        return Math.round(sum * 10.0) / 10.0;
+    }
+}
+
+class DivisorMultipleClass {
+    static int gcd(int a, int b) {
+        int temp;
+        do {
+            temp = a % b;
+            a = b;
+            b = temp;
+        } while (b != 0);
+        return a;
+    }
+
+    static int lcm(int a, int b) {
+        return (a * b) / gcd(a, b);
+    }
+}
+
+class NumberConversionClass {
+    static void convert(int decimal) {
+        System.out.println("Decimal: " + decimal);
+        System.out.println("Binary: " + Integer.toBinaryString(decimal));
+        System.out.println("Octal: " + Integer.toOctalString(decimal));
+        System.out.println("Hexadecimal: " + Integer.toHexString(decimal).toUpperCase());
+    }
+}
+
+class CustomPrintClass {
+    String message;
+
+    CustomPrintClass(String msg) {
+        message = msg;
+    }
+
+    void pr() {
+        System.out.println("Custom Message: " + message);
+    }
+}
+
+public class MainClass {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Sum of Series (1 + 0.9 + ... + 0.1): " + SumClass.sumSeries());
+        System.out.print("\nEnter two numbers: ");
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        System.out.println("GCD: " + DivisorMultipleClass.gcd(a, b));
+        System.out.println("LCM: " + DivisorMultipleClass.lcm(a, b));
+        System.out.print("\nEnter a decimal number: ");
+        int num = sc.nextInt();
+        NumberConversionClass.convert(num);
+        CustomPrintClass obj = new CustomPrintClass("Hello from CustomPrintClass!");
+        obj.pr();
+        sc.close();
+    }
+}
